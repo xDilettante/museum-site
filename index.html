@@ -570,8 +570,61 @@
       </section>
 
       <section class="section tickets" id="tickets" aria-labelledby="tickets-title">
-        <div class="container"><h2 class="section-title" id="tickets-title">Buy tickets</h2></div>
+        <div class="container tickets__container">
+          <h2 class="section-title" id="tickets-title">Buy tickets</h2>
+          <div class="section-rule" aria-hidden="true"></div>
+
+          <div class="tickets__layout">
+            <img
+              class="tickets__image"
+              src="/src/assets/img/tickets-img.jpg"
+              width="720"
+              height="550"
+              alt="Mars approaching Rhea Silvia in a wooded landscape"
+            >
+
+            <div class="tickets__form" role="group" aria-label="Ticket calculator">
+              <fieldset class="tickets__types">
+                <legend>Ticket Type</legend>
+                <label class="tickets__radio">
+                  <input type="radio" name="ticket-type" value="permanent" data-ticket-type>
+                  <span>Permanent exhibition</span>
+                </label>
+                <label class="tickets__radio">
+                  <input type="radio" name="ticket-type" value="temporary" data-ticket-type>
+                  <span>Temporary exhibition</span>
+                </label>
+                <label class="tickets__radio">
+                  <input type="radio" name="ticket-type" value="combined" data-ticket-type>
+                  <span>Combined Admission</span>
+                </label>
+              </fieldset>
+
+              <fieldset class="tickets__amount">
+                <legend>Amount</legend>
+                <label for="tickets-basic">Basic 18+</label>
+                <div class="tickets-counter" data-counter="basic">
+                  <button type="button" data-ticket-step="-1" aria-label="Decrease Basic tickets">−</button>
+                  <input id="tickets-basic" name="basic" type="number" min="0" max="20" value="1" inputmode="numeric" data-ticket-count="basic">
+                  <button type="button" data-ticket-step="1" aria-label="Increase Basic tickets">+</button>
+                </div>
+
+                <label for="tickets-senior">Senior 65+</label>
+                <div class="tickets-counter" data-counter="senior">
+                  <button type="button" data-ticket-step="-1" aria-label="Decrease Senior tickets">−</button>
+                  <input id="tickets-senior" name="senior" type="number" min="0" max="20" value="1" inputmode="numeric" data-ticket-count="senior">
+                  <button type="button" data-ticket-step="1" aria-label="Increase Senior tickets">+</button>
+                </div>
+
+                <p class="tickets__total" aria-live="polite">Total €<output data-ticket-total>30</output></p>
+                <button class="tickets__buy" type="button" data-booking-open>Buy Now</button>
+              </fieldset>
+            </div>
+          </div>
+        </div>
       </section>
+
+      <div class="parallax" role="img" aria-label="Visitors in the Louvre Grand Gallery"></div>
 
       <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
         <div class="container"><h2 class="section-title" id="contacts-title">Contacts</h2></div>

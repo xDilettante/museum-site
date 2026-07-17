@@ -70,7 +70,13 @@
             </a>
           </div>
 
-          <div class="welcome-slider" role="group" aria-label="Louvre highlights">
+          <div
+            class="welcome-slider"
+            role="group"
+            aria-label="Louvre highlights"
+            aria-roledescription="carousel"
+            tabindex="0"
+          >
             <div class="welcome-slider__viewport">
               <div class="welcome-slider__track">
                 <figure class="welcome-slider__slide" data-slide="1">
@@ -81,12 +87,44 @@
                     alt="Mona Lisa by Leonardo da Vinci"
                   >
                 </figure>
+                <figure class="welcome-slider__slide" data-slide="2">
+                  <img
+                    src="/src/assets/img/welcome-slider/2.jpg"
+                    width="1000"
+                    height="750"
+                    alt="Liberty Leading the People by Eugène Delacroix"
+                  >
+                </figure>
+                <figure class="welcome-slider__slide" data-slide="3">
+                  <img
+                    src="/src/assets/img/welcome-slider/3.jpg"
+                    width="1000"
+                    height="750"
+                    alt="Portrait known as La Belle Ferronnière"
+                  >
+                </figure>
+                <figure class="welcome-slider__slide" data-slide="4">
+                  <img
+                    src="/src/assets/img/welcome-slider/4.jpg"
+                    width="1000"
+                    height="750"
+                    alt="The Raft of the Medusa by Théodore Géricault"
+                  >
+                </figure>
+                <figure class="welcome-slider__slide" data-slide="5">
+                  <img
+                    src="/src/assets/img/welcome-slider/5.jpg"
+                    width="1000"
+                    height="750"
+                    alt="The Astronomer by Johannes Vermeer"
+                  >
+                </figure>
               </div>
             </div>
 
             <div class="welcome-slider__controls">
               <p class="welcome-slider__counter" aria-live="polite">
-                <span>01</span><span aria-hidden="true">|</span><span>05</span>
+                <span data-welcome-current>01</span><span aria-hidden="true">|</span><span>05</span>
               </p>
               <div class="welcome-slider__bullets" role="group" aria-label="Choose slide">
                 <button class="is-active" type="button" aria-label="Slide 1" aria-current="true"></button>
@@ -96,8 +134,16 @@
                 <button type="button" aria-label="Slide 5"></button>
               </div>
               <div class="welcome-slider__arrows">
-                <button type="button" aria-label="Previous slide">←</button>
-                <button type="button" aria-label="Next slide">→</button>
+                <button type="button" aria-label="Previous slide" data-welcome-previous>
+                  <svg viewBox="0 0 30 8" aria-hidden="true" focusable="false">
+                    <path d="M4.4.6.9 4l3.5 3.4L7.7 8 3 3.4v1.2h27V3.4H3V4.6L7.7 0z"></path>
+                  </svg>
+                </button>
+                <button type="button" aria-label="Next slide" data-welcome-next>
+                  <svg viewBox="0 0 30 8" aria-hidden="true" focusable="false">
+                    <path d="m25.6.6 3.5 3.4-3.5 3.4.7.6L30 4.6V3.4L26.3 0zM0 3.4h27v1.2H0z"></path>
+                  </svg>
+                </button>
               </div>
             </div>
           </div>

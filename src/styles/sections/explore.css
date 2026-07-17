@@ -1,3 +1,145 @@
 .explore {
+  min-height: 865px;
   background: var(--color-dark);
+}
+
+.explore__layout {
+  display: grid;
+  grid-template-columns: 660px 720px;
+  gap: 60px;
+}
+
+.explore__copy {
+  margin-top: 75px;
+}
+
+.explore__copy p {
+  margin-bottom: 25px;
+  color: var(--color-white);
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 38px;
+}
+
+.explore__copy mark {
+  background: transparent;
+  color: var(--color-gold);
+}
+
+.explore-comparison {
+  --comparison-position: 61.111%;
+
+  position: relative;
+  width: 720px;
+  height: 700px;
+  margin-top: 10px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.explore-comparison__image {
+  width: 720px;
+  max-width: none;
+  height: 700px;
+  object-fit: cover;
+}
+
+.explore-comparison__before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--comparison-position);
+  overflow: hidden;
+}
+
+.explore-comparison__divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--comparison-position);
+  width: 5px;
+  background: var(--color-white);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.explore-comparison__divider::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  border: 5px solid var(--color-white);
+  border-radius: 50%;
+  background: transparent;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+
+.explore-comparison__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  opacity: 0;
+}
+
+.explore-comparison:has(.explore-comparison__range:focus-visible) {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 5px;
+}
+
+.explore-comparison__range::-webkit-slider-thumb {
+  width: 44px;
+  height: 700px;
+  appearance: none;
+}
+
+.explore-comparison__range::-moz-range-thumb {
+  width: 44px;
+  height: 700px;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 1460px) {
+  .explore__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 720px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .explore__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .explore__copy {
+    margin-top: 60px;
+  }
+
+  .explore-comparison {
+    width: min(720px, 100%);
+    height: auto;
+    margin: 0 auto;
+    aspect-ratio: 720 / 700;
+  }
+
+  .explore-comparison__image {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .explore__copy {
+    display: none;
+  }
+
+  .explore-comparison {
+    margin-top: 40px;
+  }
 }

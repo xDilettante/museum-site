@@ -25,5 +25,12 @@ npm run check
 
 - [Техническое задание Museum](https://github.com/rolling-scopes-school/tasks/tree/master/tasks/museum)
 - [Официальные assets](https://github.com/rolling-scopes-school/stage1-tasks/tree/museum)
+- [Forum в Google Fonts](https://fonts.google.com/specimen/Forum)
+- [Roboto в Google Fonts](https://fonts.google.com/specimen/Roboto)
+
+Шрифты Forum и Roboto загружены из официального Google Fonts CDN и подключены локально,
+чтобы страница не зависела от сети во время запуска и тестов. Уведомления об авторах и
+условия SIL Open Font License 1.1 сохранены в
+[`src/assets/fonts/LICENSES.md`](src/assets/fonts/LICENSES.md).
 
 Точные Figma-фреймы на момент разработки недоступны, поэтому визуальная сверка выполняется по официальному desktop screenshot из задания.

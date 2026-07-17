@@ -67,4 +67,117 @@ test.describe('Museum smoke', () => {
     );
     expect(fitsViewport).toBe(true);
   });
+
+  test('renders a stable three-column Visiting grid at 1920px', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const visiting = page.locator('#visiting');
+    const cards = visiting.locator('.visiting-card');
+    const links = cards.locator('.visiting-card__link');
+    const images = cards.locator('img');
+
+    await expect(visiting).toBeVisible();
+    await expect(cards).toHaveCount(6);
+    await expect(cards.locator('h3')).toHaveCount(6);
+    await expect(links).toHaveCount(6);
+    await expect(images).toHaveCount(6);
+
+    const expectedNames = [
+      'Royal Palace',
+      'Denon Wing',
+      'Colonnade Perrault',
+      'Greek Hall',
+      'Mona Lisa',
+      'Night Palace',
+    ];
+
+    for (let index = 0; index < expectedNames.length; index += 1) {
+      await expect(cards.nth(index).locator('h3')).toHaveCount(1);
+      await expect(cards.nth(index).locator('a')).toHaveCount(1);
+      await expect(links.nth(index)).toHaveAccessibleName(new RegExp(expectedNames[index], 'i'));
+      await expect(images.nth(index)).toHaveAttribute('alt', /\S+/);
+    }
+
+    const gridColumns = await visiting.locator('.visiting__grid').evaluate(
+      (grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length,
+    );
+    expect(gridColumns).toBe(3);
+
+    const cardBoxesBefore = await cards.evaluateAll((elements) =>
+      elements.map((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return { x, y: y + window.scrollY, width, height };
+      }),
+    );
+    expect(cardBoxesBefore.slice(0, 3).map(({ y }) => y)).toEqual([
+      cardBoxesBefore[0].y,
+      cardBoxesBefore[0].y,
+      cardBoxesBefore[0].y,
+    ]);
+    expect(new Set(cardBoxesBefore.slice(0, 3).map(({ x }) => x)).size).toBe(3);
+
+    await links.first().hover();
+    const cardBoxesAfter = await cards.evaluateAll((elements) =>
+      elements.map((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return { x, y: y + window.scrollY, width, height };
+      }),
+    );
+    expect(cardBoxesAfter).toEqual(cardBoxesBefore);
+    await page.mouse.move(0, 0);
+
+    const visitingFitsViewport = await visiting.evaluate(
+      (section) => section.scrollWidth <= document.documentElement.clientWidth,
+    );
+    expect(visitingFitsViewport).toBe(true);
+
+    await mkdir('test-results/artifacts', { recursive: true });
+    await visiting.screenshot({
+      animations: 'disabled',
+      caret: 'hide',
+      path: 'test-results/artifacts/visiting-1920.png',
+      scale: 'css',
+    });
+    await page.setViewportSize({ width: 1920, height: 2230 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      animations: 'disabled',
+      caret: 'hide',
+      path: 'test-results/artifacts/header-welcome-visiting-1920.png',
+      scale: 'css',
+      clip: { x: 0, y: 0, width: 1920, height: 2230 },
+    });
+  });
+
+  test('renders and updates the Explore image comparison', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+
+    const explore = page.locator('#explore');
+    const comparison = explore.locator('.explore-comparison');
+    const range = comparison.locator('input[type="range"]');
+
+    await expect(explore).toBeVisible();
+    await expect(comparison.locator('img')).toHaveCount(2);
+    await expect(range).toHaveAccessibleName(/compare the painting/i);
+    await range.fill('35');
+    await expect.poll(() => comparison.evaluate(
+      (element) => element.style.getPropertyValue('--comparison-position'),
+    )).toBe('35%');
+    await range.fill('61.1');
+    await range.blur();
+
+    await mkdir('test-results/artifacts', { recursive: true });
+    await explore.screenshot({
+      animations: 'disabled',
+      caret: 'hide',
+      path: 'test-results/artifacts/explore-1920.png',
+      scale: 'css',
+    });
+  });
 });

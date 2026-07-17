@@ -1,3 +1,163 @@
 .contacts {
+  height: 963px;
+  min-height: 963px;
   background: var(--color-white);
+}
+
+.contacts__layout {
+  display: grid;
+  grid-template-columns: 420px 960px;
+  gap: 60px;
+  margin-top: 75px;
+}
+
+.contacts__details address {
+  font-style: normal;
+}
+
+.contacts__details h3 {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 33px;
+}
+
+.contacts__details ul {
+  margin-top: 50px;
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 26px;
+}
+
+.contacts__details li + li {
+  margin-top: 25px;
+}
+
+.contacts__details a {
+  transition: color var(--transition-fast);
+}
+
+.contacts__details a:hover,
+.contacts__details a:focus-visible {
+  color: var(--color-gold);
+}
+
+.contacts-map {
+  position: relative;
+  width: 960px;
+  height: 620px;
+  overflow: hidden;
+  background: #dfe4e5;
+}
+
+.contacts-map__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #5d6567;
+}
+
+.contacts-map[data-map-ready='true'] .contacts-map__fallback {
+  display: none;
+}
+
+.contacts-map .leaflet-tile-pane {
+  filter: grayscale(1);
+  opacity: 0.58;
+}
+
+.contacts-map .leaflet-control-zoom a {
+  color: var(--color-dark);
+  border-radius: 0;
+}
+
+.contacts-map .leaflet-control-attribution {
+  color: #555;
+  background: rgb(255 255 255 / 75%);
+  font-size: 10px;
+}
+
+.contacts-map .leaflet-control-attribution a {
+  color: #444;
+}
+
+.contacts-map__marker {
+  position: relative;
+  width: 24px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+}
+
+.contacts-map__marker::before {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--color-white);
+  border-radius: 50% 50% 50% 0;
+  background: #55595a;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 35%);
+  content: '';
+  transform: rotate(-45deg);
+}
+
+.contacts-map__marker::after {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-white);
+  content: '';
+}
+
+@media (max-width: 1460px) {
+  .contacts__layout {
+    grid-template-columns: minmax(240px, 1fr) minmax(0, 2.2fr);
+  }
+
+  .contacts-map {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .contacts {
+    height: auto;
+    min-height: auto;
+  }
+
+  .contacts__layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .contacts__details h3 {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .contacts__details ul {
+    margin-top: 40px;
+    font-size: 18px;
+  }
+
+  .contacts-map {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 420px) {
+  .contacts__details h3 {
+    font-size: 18px;
+  }
+
+  .contacts__details ul {
+    font-size: 16px;
+  }
 }

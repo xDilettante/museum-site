@@ -28,6 +28,10 @@ npm run check
 - [Forum в Google Fonts](https://fonts.google.com/specimen/Forum)
 - [Roboto в Google Fonts](https://fonts.google.com/specimen/Roboto)
 
+Для интерактивной карты используется [Leaflet 1.9.4](https://leafletjs.com/) с тайлами
+OpenStreetMap. Это единственная runtime-зависимость интерфейса; она не требует API-ключа,
+имеет лицензию BSD-2-Clause и не содержит транзитивных runtime-зависимостей.
+
 Шрифты Forum и Roboto загружены из официального Google Fonts CDN и подключены локально,
 чтобы страница не зависела от сети во время запуска и тестов. Уведомления об авторах и
 условия SIL Open Font License 1.1 сохранены в

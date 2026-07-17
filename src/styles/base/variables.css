@@ -1,0 +1,28 @@
+:root {
+  --color-dark: #030303;
+  --color-red: #710707;
+  --color-red-hover: #9d8665;
+  --color-gold: #9d8665;
+  --color-white: #ffffff;
+  --color-text: #000000;
+
+  --font-display: 'Forum', 'Times New Roman', serif;
+  --font-body: 'Roboto', Arial, sans-serif;
+
+  --container-width: 1440px;
+  --page-gutter: 20px;
+  --header-height: 150px;
+  --section-space: 75px;
+
+  --title-size: 80px;
+  --title-line-height: 1.125;
+  --title-letter-spacing: 5px;
+  --body-size: 22px;
+
+  --transition-fast: 180ms ease;
+  --transition-base: 300ms ease;
+
+  --z-header: 20;
+  --z-content: 10;
+  --z-modal: 100;
+}

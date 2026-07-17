@@ -1,0 +1,12 @@
+@import './base/reset.css';
+@import './base/variables.css';
+@import './base/global.css';
+@import './sections/header.css';
+@import './sections/welcome.css';
+@import './sections/visiting.css';
+@import './sections/explore.css';
+@import './sections/video.css';
+@import './sections/gallery.css';
+@import './sections/tickets.css';
+@import './sections/contacts.css';
+@import './sections/footer.css';

@@ -1,0 +1,19 @@
+{
+  "name": "museum-site-test",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "bash scripts/check.sh",
+    "test:e2e": "playwright test",
+    "validate:html": "html-validate index.html"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "html-validate": "11.5.6",
+    "vite": "8.1.5"
+  }
+}

@@ -1,0 +1,148 @@
+.header {
+  position: relative;
+  z-index: var(--z-header);
+  height: var(--header-height);
+  color: var(--color-white);
+  background: var(--color-dark);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 25px;
+  color: var(--color-white);
+}
+
+.brand__mark {
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  transform: translateY(-4px);
+}
+
+.brand__title {
+  color: inherit;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.header__nav {
+  width: min(100%, 775px);
+}
+
+.header__nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.header__nav a {
+  position: relative;
+  display: inline-block;
+  padding-block: 12px;
+  color: var(--color-white);
+  font-size: 22px;
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: 2px;
+  transition: color var(--transition-fast);
+}
+
+.header__nav a::after {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  left: 0;
+  height: 1px;
+  background: currentColor;
+  content: '';
+  opacity: 0;
+  transform: scaleX(0.65);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.header__nav a:hover,
+.header__nav a:focus-visible {
+  color: var(--color-gold);
+}
+
+.header__nav a:hover::after,
+.header__nav a:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.header__menu-button {
+  display: none;
+  width: 40px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+}
+
+.header__menu-button span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-block: 6px;
+  background: currentColor;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --header-height: 130px;
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .header__menu-button {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 110px;
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --header-height: 90px;
+  }
+
+  .brand {
+    gap: 20px;
+  }
+
+  .brand__mark {
+    width: 29px;
+    height: auto;
+  }
+
+  .brand__title {
+    font-size: 16px;
+    letter-spacing: 5px;
+  }
+
+  .header__menu-button {
+    width: 32px;
+  }
+}

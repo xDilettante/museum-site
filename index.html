@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Virtual tour of the Louvre museum and its collections"
+    >
+    <link rel="icon" href="/src/assets/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Forum&family=Roboto:wght@100;300;400;500;700&display=swap"
+      rel="stylesheet"
+    >
+    <title>Louvre Museum</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <a class="brand" href="#welcome" aria-label="Louvre museum home">
+          <svg
+            class="brand__mark"
+            viewBox="0 0 49 26"
+            width="49"
+            height="26"
+            aria-hidden="true"
+          >
+            <path d="M1 25 24.5 1 48 25H1Z" />
+            <path d="m7 25 17.5-18L42 25M13 25 24.5 13 36 25M19 25l5.5-6 5.5 6M6.8 19h35.4M12.8 13h23.4M18.7 7h11.6M12.8 25 24.5 1 36.2 25M24.5 1v24" />
+          </svg>
+          <span class="brand__title">Louvre</span>
+        </a>
+
+        <nav class="header__nav" id="primary-navigation" aria-label="Primary navigation">
+          <ul class="header__nav-list">
+            <li><a href="#visiting">Visiting</a></li>
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#tickets">Tickets</a></li>
+            <li><a href="#contacts">Contacts</a></li>
+          </ul>
+        </nav>
+
+        <button
+          class="header__menu-button"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome dark-section" id="welcome" aria-labelledby="welcome-title">
+        <div class="container welcome__container">
+          <div class="welcome__content">
+            <h1 class="welcome__title" id="welcome-title">
+              Welcome<br>to the Louvre
+            </h1>
+            <p class="welcome__subtitle">From the castle to the museum</p>
+            <a
+              class="welcome__discover"
+              href="https://www.google.com/maps/@48.8618159,2.3366818,3a,75y,81.55h,73.4t/data=!3m7!1e1!3m5!1sAF1QipOVxZQuSy3Bx9T_HpH_7FtBHDTXvI6SF-A10ocT!2e10!3e12!7i5472!8i2736"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Discover the Louvre
+            </a>
+          </div>
+
+          <div class="welcome-slider" role="group" aria-label="Louvre highlights">
+            <div class="welcome-slider__viewport">
+              <div class="welcome-slider__track">
+                <figure class="welcome-slider__slide" data-slide="1">
+                  <img
+                    src="/src/assets/img/welcome-slider/1.jpg"
+                    width="1000"
+                    height="750"
+                    alt="Mona Lisa by Leonardo da Vinci"
+                  >
+                </figure>
+              </div>
+            </div>
+
+            <div class="welcome-slider__controls">
+              <p class="welcome-slider__counter" aria-live="polite">
+                <span>01</span><span aria-hidden="true">|</span><span>05</span>
+              </p>
+              <div class="welcome-slider__bullets" role="group" aria-label="Choose slide">
+                <button class="is-active" type="button" aria-label="Slide 1" aria-current="true"></button>
+                <button type="button" aria-label="Slide 2"></button>
+                <button type="button" aria-label="Slide 3"></button>
+                <button type="button" aria-label="Slide 4"></button>
+                <button type="button" aria-label="Slide 5"></button>
+              </div>
+              <div class="welcome-slider__arrows">
+                <button type="button" aria-label="Previous slide">←</button>
+                <button type="button" aria-label="Next slide">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section visiting" id="visiting" aria-labelledby="visiting-title">
+        <div class="container"><h2 class="section-title" id="visiting-title">Virtual tour</h2></div>
+      </section>
+
+      <section class="section dark-section explore" id="explore" aria-labelledby="explore-title">
+        <div class="container"><h2 class="section-title section-title--light" id="explore-title">Picture explore</h2></div>
+      </section>
+
+      <section class="section video" id="video" aria-labelledby="video-title">
+        <div class="container"><h2 class="section-title" id="video-title">Video journey</h2></div>
+      </section>
+
+      <section class="section dark-section gallery" id="gallery" aria-labelledby="gallery-title">
+        <div class="container"><h2 class="section-title section-title--light" id="gallery-title">Art gallery</h2></div>
+      </section>
+
+      <section class="section tickets" id="tickets" aria-labelledby="tickets-title">
+        <div class="container"><h2 class="section-title" id="tickets-title">Buy tickets</h2></div>
+      </section>
+
+      <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+        <div class="container"><h2 class="section-title" id="contacts-title">Contacts</h2></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <a class="brand" href="#welcome" aria-label="Back to Louvre museum home">
+          <svg class="brand__mark" viewBox="0 0 49 26" width="49" height="26" aria-hidden="true">
+            <path d="M1 25 24.5 1 48 25H1Z" />
+            <path d="m7 25 17.5-18L42 25M13 25 24.5 13 36 25M19 25l5.5-6 5.5 6M6.8 19h35.4M12.8 13h23.4M18.7 7h11.6M12.8 25 24.5 1 36.2 25M24.5 1v24" />
+          </svg>
+          <span class="brand__title">Louvre</span>
+        </a>
+        <nav aria-label="Footer navigation">
+          <ul class="footer__nav-list">
+            <li><a href="#visiting">Visiting</a></li>
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#tickets">Tickets</a></li>
+            <li><a href="#contacts">Contacts</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="booking" aria-labelledby="booking-title">
+      <div class="booking__content">
+        <button class="booking__close" type="button" aria-label="Close booking form">×</button>
+        <h2 id="booking-title">Booking tickets</h2>
+        <form method="dialog">
+          <label for="booking-name">Name</label>
+          <input id="booking-name" name="name" type="text" autocomplete="name">
+          <button type="submit">Continue</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>

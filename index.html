@@ -281,7 +281,228 @@
       </section>
 
       <section class="section video" id="video" aria-labelledby="video-title">
-        <div class="container"><h2 class="section-title" id="video-title">Video journey</h2></div>
+        <div class="container">
+          <div class="video__heading">
+            <h2 class="section-title" id="video-title">Video journey</h2>
+            <p class="video__description">
+              Enter and visit one of the most famous museums in the world and
+              enjoy masterpieces such as Mona Lisa or Hammurabi's Code
+            </p>
+          </div>
+
+          <div class="video-player" data-player-state="paused">
+            <div class="video-player__stage">
+              <video
+                class="video-player__media"
+                src="/src/assets/video/video0.mp4"
+                poster="/src/assets/video/poster0.jpg"
+                preload="metadata"
+                playsinline
+              ></video>
+
+              <button
+                class="video-player__central-play"
+                type="button"
+                aria-label="Play video"
+                data-video-action="toggle-play"
+              >
+                <svg viewBox="0 0 220 220" width="220" height="220" aria-hidden="true">
+                  <circle cx="110" cy="110" r="105" />
+                  <path d="m88 63 73 47-73 47V63Z" />
+                </svg>
+              </button>
+
+              <output class="video-player__speed" aria-live="polite"></output>
+            </div>
+
+            <div class="video-player__controls">
+              <button
+                class="video-control video-control--play"
+                type="button"
+                aria-label="Play video"
+                aria-pressed="false"
+                data-video-action="toggle-play"
+              >
+                <svg class="video-icon video-icon--play" viewBox="0 0 36 36" aria-hidden="true">
+                  <path d="M8 4v28l22-14L8 4Z" />
+                </svg>
+                <svg class="video-icon video-icon--pause" viewBox="0 0 36 36" aria-hidden="true">
+                  <path d="M7 4h8v28H7zm14 0h8v28h-8z" />
+                </svg>
+              </button>
+
+              <label class="visually-hidden" for="video-progress">Video progress</label>
+              <input
+                class="video-range video-range--progress"
+                id="video-progress"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                step="0.01"
+                aria-valuetext="0 seconds"
+              >
+
+              <button
+                class="video-control video-control--mute"
+                type="button"
+                aria-label="Mute video"
+                aria-pressed="false"
+                data-video-action="toggle-mute"
+              >
+                <svg class="video-icon video-icon--volume" viewBox="0 0 42 36" aria-hidden="true">
+                  <path d="M4 13h8l10-8v26l-10-8H4V13Z" />
+                  <path class="video-icon__waves" d="M27 11c3 3 3 11 0 14m5-19c7 6 7 18 0 24" />
+                  <path class="video-icon__muted" d="m27 11 12 14m0-14L27 25" />
+                </svg>
+              </button>
+
+              <label class="visually-hidden" for="video-volume">Video volume</label>
+              <input
+                class="video-range video-range--volume"
+                id="video-volume"
+                type="range"
+                min="0"
+                max="1"
+                value="0.4"
+                step="0.01"
+                aria-valuetext="40 percent"
+              >
+
+              <button
+                class="video-control video-control--fullscreen"
+                type="button"
+                aria-label="Enter fullscreen"
+                aria-pressed="false"
+                data-video-action="toggle-fullscreen"
+              >
+                <svg class="video-icon" viewBox="0 0 42 42" aria-hidden="true">
+                  <path d="M4 16V4h12M26 4h12v12M38 26v12H26M16 38H4V26" />
+                </svg>
+              </button>
+            </div>
+
+            <p class="visually-hidden video-player__status" role="status" aria-live="polite">
+              Video paused
+            </p>
+          </div>
+
+          <div class="video-slider" data-slider-state="idle">
+            <div class="video-slider__viewport">
+              <div class="video-slider__track">
+                <article class="video-slide is-active" data-video-index="3">
+                  <button class="video-slide__button" type="button" aria-label="Play Exposition - Le Corps et l'Âme">
+                    <img
+                      src="/src/assets/video/poster3.jpg"
+                      width="1280"
+                      height="720"
+                      alt="Sculptures from the exhibition Le Corps et l'Âme"
+                    >
+                    <span class="video-slide__title">Exposition - Le Corps et l'Âme. De Donatello à Michel-Ange</span>
+                    <span class="video-slide__play" aria-hidden="true">
+                      <svg viewBox="0 0 68 48">
+                        <rect width="68" height="48" rx="12" />
+                        <path d="m28 13 23 11-23 11V13Z" />
+                      </svg>
+                    </span>
+                  </button>
+                </article>
+
+                <article class="video-slide" data-video-index="1">
+                  <button class="video-slide__button" type="button" aria-label="Play Au Louvre! La Vénus de Milo">
+                    <img
+                      src="/src/assets/video/poster1.jpg"
+                      width="1280"
+                      height="720"
+                      alt="The Venus de Milo sculpture"
+                    >
+                    <span class="video-slide__title">Au Louvre ! La Vénus de Milo</span>
+                    <span class="video-slide__play" aria-hidden="true">
+                      <svg viewBox="0 0 68 48">
+                        <rect width="68" height="48" rx="12" />
+                        <path d="m28 13 23 11-23 11V13Z" />
+                      </svg>
+                    </span>
+                  </button>
+                </article>
+
+                <article class="video-slide" data-video-index="2">
+                  <button class="video-slide__button" type="button" aria-label="Play Promenade through the Mesopotamian collections">
+                    <img
+                      src="/src/assets/video/poster2.jpg"
+                      width="1280"
+                      height="720"
+                      alt="Lamassu sculptures in the Mesopotamian collection"
+                    >
+                    <span class="video-slide__title">Promenade dans les collections mésopotamiennes</span>
+                    <span class="video-slide__play" aria-hidden="true">
+                      <svg viewBox="0 0 68 48">
+                        <rect width="68" height="48" rx="12" />
+                        <path d="m28 13 23 11-23 11V13Z" />
+                      </svg>
+                    </span>
+                  </button>
+                </article>
+
+                <article class="video-slide" data-video-index="4" hidden>
+                  <button class="video-slide__button" type="button" aria-label="Play Louvre masterpieces tour">
+                    <img
+                      src="/src/assets/video/poster4.jpg"
+                      width="1280"
+                      height="720"
+                      alt="A Louvre guide in a museum gallery"
+                    >
+                    <span class="video-slide__title">The Louvre's masterpieces</span>
+                    <span class="video-slide__play" aria-hidden="true">
+                      <svg viewBox="0 0 68 48">
+                        <rect width="68" height="48" rx="12" />
+                        <path d="m28 13 23 11-23 11V13Z" />
+                      </svg>
+                    </span>
+                  </button>
+                </article>
+
+                <article class="video-slide" data-video-index="0" hidden>
+                  <button class="video-slide__button" type="button" aria-label="Play Welcome to the Louvre">
+                    <img
+                      src="/src/assets/video/poster0.jpg"
+                      width="1280"
+                      height="720"
+                      alt="The Louvre palace and glass pyramid"
+                    >
+                    <span class="video-slide__title">Welcome to the Louvre</span>
+                    <span class="video-slide__play" aria-hidden="true">
+                      <svg viewBox="0 0 68 48">
+                        <rect width="68" height="48" rx="12" />
+                        <path d="m28 13 23 11-23 11V13Z" />
+                      </svg>
+                    </span>
+                  </button>
+                </article>
+              </div>
+            </div>
+
+            <div class="video-slider__navigation">
+              <button class="video-slider__arrow" type="button" aria-label="Previous videos" data-video-slide="previous">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m14 5-7 7 7 7m5-14-7 7 7 7" />
+                </svg>
+              </button>
+              <div class="video-slider__bullets" aria-label="Choose main video" role="group">
+                <button class="is-active" type="button" aria-label="Video 1" aria-current="true" data-video-bullet="0"></button>
+                <button type="button" aria-label="Video 2" data-video-bullet="1"></button>
+                <button type="button" aria-label="Video 3" data-video-bullet="2"></button>
+                <button type="button" aria-label="Video 4" data-video-bullet="3"></button>
+                <button type="button" aria-label="Video 5" data-video-bullet="4"></button>
+              </div>
+              <button class="video-slider__arrow" type="button" aria-label="Next videos" data-video-slide="next">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m10 5 7 7-7 7M5 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="section dark-section gallery" id="gallery" aria-labelledby="gallery-title">

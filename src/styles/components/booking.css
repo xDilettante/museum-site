@@ -439,13 +439,14 @@ body.booking-open {
   }
 
   .booking__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
     width: min(530px, calc(100% - 40px));
   }
 
   .booking__details {
     width: min(400px, 100%);
+    min-width: 0;
   }
 }
 
@@ -453,6 +454,11 @@ body.booking-open {
   .booking__layout {
     width: calc(100% - 30px);
     padding-top: 70px;
+  }
+
+  .booking__details,
+  .booking-overview {
+    min-width: 0;
   }
 
   .booking__date-time {

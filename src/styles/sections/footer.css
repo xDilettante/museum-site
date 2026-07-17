@@ -141,6 +141,33 @@
   }
 }
 
+@media (max-width: 950px) and (min-width: 769px) {
+  .footer {
+    height: auto;
+    min-height: 410px;
+  }
+
+  .footer__top {
+    height: 285px;
+  }
+
+  .footer__top-container {
+    flex-wrap: wrap;
+    padding-top: 60px;
+  }
+
+  .footer__nav {
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .footer__socials {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 35px;
+  }
+}
+
 @media (max-width: 420px) {
   .footer__top-container {
     display: grid;

@@ -167,7 +167,7 @@
 
 @media (max-width: 1024px) {
   .welcome {
-    height: min(700px, 76vw);
+    height: 585px;
   }
 
   .welcome__content {
@@ -205,7 +205,7 @@
 @media (max-width: 768px) {
   .welcome {
     height: auto;
-    min-height: 861px;
+    min-height: clamp(544px, calc(91vw + 162px), 861px);
   }
 
   .welcome__container {
@@ -259,10 +259,6 @@
 }
 
 @media (max-width: 520px) {
-  .welcome {
-    min-height: 544px;
-  }
-
   .welcome__content {
     padding-bottom: 50px;
   }

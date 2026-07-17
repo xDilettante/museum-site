@@ -113,12 +113,21 @@
 }
 
 @media (max-width: 1100px) {
+  .explore {
+    min-height: auto;
+  }
+
   .explore__layout {
     grid-template-columns: 1fr;
+    gap: 30px;
   }
 
   .explore__copy {
     margin-top: 60px;
+  }
+
+  .explore__copy p:last-child {
+    display: none;
   }
 
   .explore-comparison {
@@ -135,6 +144,10 @@
 }
 
 @media (max-width: 768px) {
+  .explore__layout {
+    gap: 0;
+  }
+
   .explore__copy {
     display: none;
   }

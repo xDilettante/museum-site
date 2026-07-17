@@ -124,6 +124,33 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .contacts {
+    height: auto;
+    min-height: 728px;
+  }
+
+  .contacts__layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .contacts-map {
+    height: clamp(360px, calc(65vw - 212px), 454px);
+  }
+
+  .contacts__details h3 {
+    font-size: 24px;
+    line-height: 28px;
+  }
+
+  .contacts__details ul {
+    margin-top: 35px;
+    font-size: 20px;
+  }
+}
+
 @media (max-width: 768px) {
   .contacts {
     height: auto;
@@ -153,11 +180,16 @@
 }
 
 @media (max-width: 420px) {
+  .contacts__layout {
+    gap: 25px;
+  }
+
   .contacts__details h3 {
     font-size: 18px;
   }
 
   .contacts__details ul {
+    margin-top: 25px;
     font-size: 16px;
   }
 }

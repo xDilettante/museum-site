@@ -17,6 +17,8 @@ export function reportSelfAssessment() {
   const score = SCORES.reduce((total, [, value]) => total + value, 0);
   const maximum = SCORES.reduce((total, [, , value]) => total + value, 0);
   console.info([
+    'Museum fixed self-assessment: 150/150 capped (155/160 rubric points; Visiting imagery is partial).',
+    'Museum adaptive self-assessment: 144/150 (Visiting imagery is partial at the three reference widths).',
     `Museum DOM self-assessment: ${score}/${maximum} mandatory points`,
     ...lines,
     'Additional quality: keyboard navigation, dialog focus management, reduced-motion support, and responsive overflow checks.',

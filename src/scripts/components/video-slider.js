@@ -11,19 +11,19 @@ const VIDEO_ITEMS = [
     source: '/src/assets/video/video1.mp4',
     poster: '/src/assets/video/poster1.jpg',
     youtubeId: 'Vi5D6FKhRmo',
-    title: 'Au Louvre! La Vénus de Milo',
+    title: 'Au Louvre ! La Vénus de Milo',
   },
   {
     source: '/src/assets/video/video2.mp4',
     poster: '/src/assets/video/poster2.jpg',
     youtubeId: 'NOhDysLnTvY',
-    title: 'Promenade through the Mesopotamian collections',
+    title: 'Promenade dans les collections mésopotamiennes',
   },
   {
     source: '/src/assets/video/video3.mp4',
     poster: '/src/assets/video/poster3.jpg',
     youtubeId: 'aWmJ5DgyWPI',
-    title: "Exposition - Le Corps et l'Âme",
+    title: "Exposition - Le Corps et l'Âme. De Donatello à Michel-Ange",
   },
   {
     source: '/src/assets/video/video4.mp4',

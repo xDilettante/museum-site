@@ -20,6 +20,8 @@ npm run check
 ```
 
 `npm run dev` запускает Vite. `npm run check` проверяет HTML, выполняет production build и Playwright smoke tests.
+Playwright включает functional, responsive и axe accessibility проверки. Итоговые результаты и
+известные ограничения перечислены в [`docs/final-audit.md`](docs/final-audit.md).
 
 ## Источники
 
@@ -38,3 +40,11 @@ OpenStreetMap. Это единственная runtime-зависимость и
 [`src/assets/fonts/LICENSES.md`](src/assets/fonts/LICENSES.md).
 
 Точные Figma-фреймы на момент разработки недоступны, поэтому визуальная сверка выполняется по официальному desktop screenshot из задания.
+
+## Известные ограничения
+
+- Шесть изображений Visiting остаются явно помеченными временными SVG; ожидаемые официальные
+  экспорты перечислены в [`docs/missing-assets.md`](docs/missing-assets.md).
+- Карта реализована на Leaflet/OpenStreetMap и функционально соответствует ТЗ, но стиль тайлов
+  не является точным экспортом карты из исторического макета.
+- Официальный MP4 не содержит предоставленного caption-файла, поэтому текстовый `<track>` не добавлен.

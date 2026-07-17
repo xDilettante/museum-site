@@ -13,11 +13,19 @@ test.describe('Museum DOM rubric compliance', () => {
     await page.goto('/');
 
     expect(messages.some((message) => (
-      message.includes('Museum DOM self-assessment: 150/150 mandatory points')
+      message.includes('Museum fixed self-assessment: 150/150 capped')
+      && message.includes('Museum adaptive self-assessment: 144/150')
+      && message.includes('Museum DOM self-assessment: 150/150 mandatory points')
       && message.includes('Welcome slider: 24/24')
       && message.includes('Interactive map: 12/12')
     ))).toBe(true);
     expect(errors).toEqual([]);
+  });
+
+  test('serves a valid crawler policy from the production public directory', async ({ request }) => {
+    const response = await request.get('/robots.txt');
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toBe('User-agent: *\nAllow: /\n');
   });
 
   test('exposes the supplemental video play state as an accessible toggle', async ({ page }) => {

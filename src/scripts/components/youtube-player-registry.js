@@ -14,6 +14,7 @@ export function createYouTubeRegistry() {
   const setSlidePlaying = (entry, playing) => {
     entry.slide.classList.toggle('is-youtube-playing', playing);
     entry.button.setAttribute('aria-label', playing ? `Pause ${entry.title}` : `Play ${entry.title}`);
+    entry.button.setAttribute('aria-pressed', String(playing));
     entry.iframe.hidden = !playing;
     entry.playing = playing;
   };
@@ -38,6 +39,7 @@ export function createYouTubeRegistry() {
       title,
       playing: false,
     };
+    entry.button.setAttribute('aria-pressed', 'false');
     players.set(index, entry);
     return entry;
   };

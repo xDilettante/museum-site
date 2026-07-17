@@ -55,6 +55,10 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
   const cardByIndex = new Map(cards.map((card) => [Number(card.dataset.videoIndex), card]));
   const youtube = createYouTubeRegistry();
 
+  cards.forEach((card) => {
+    card.querySelector('.video-slide__button')?.setAttribute('aria-pressed', 'false');
+  });
+
   let activeIndex = 0;
   let requestedIndex = 0;
   let animationTimer = 0;

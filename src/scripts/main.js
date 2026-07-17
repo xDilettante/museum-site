@@ -8,6 +8,7 @@ import { initBurgerMenu } from './components/burger-menu.js';
 import { initWelcomeSlider } from './components/welcome-slider.js';
 import { initVideoPlayer } from './components/video-player.js';
 import { initVideoSlider } from './components/video-slider.js';
+import { reportSelfAssessment } from './utilities/self-assessment.js';
 
 document.documentElement.classList.add('js');
 
@@ -21,3 +22,4 @@ initWelcomeSlider();
 
 const videoPlayer = initVideoPlayer();
 initVideoSlider({ player: videoPlayer });
+reportSelfAssessment();

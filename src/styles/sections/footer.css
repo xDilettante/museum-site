@@ -28,27 +28,6 @@
   color: var(--color-gold);
 }
 
-.booking {
-  width: min(95vw, 1440px);
-  border: 0;
-  padding: 0;
-}
-
-.booking::backdrop {
-  background: rgb(0 0 0 / 60%);
-}
-
-.booking__content {
-  position: relative;
-  padding: 40px;
-}
-
-.booking__close {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-}
-
 @media (max-width: 768px) {
   .footer__container {
     flex-direction: column;

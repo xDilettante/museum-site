@@ -653,16 +653,126 @@
       </div>
     </footer>
 
-    <dialog class="booking" aria-labelledby="booking-title">
-      <div class="booking__content">
-        <button class="booking__close" type="button" aria-label="Close booking form">×</button>
-        <h2 id="booking-title">Booking tickets</h2>
-        <form method="dialog">
-          <label for="booking-name">Name</label>
-          <input id="booking-name" name="name" type="text" autocomplete="name">
-          <button type="submit">Continue</button>
-        </form>
-      </div>
+    <dialog class="booking" aria-labelledby="booking-title" data-state="closed">
+      <form class="booking__surface" novalidate>
+        <button class="booking__close" type="button" aria-label="Close booking form" data-booking-close>
+          <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+            <path d="M3 3 25 25M25 3 3 25" />
+          </svg>
+        </button>
+
+        <div class="booking__layout">
+          <div class="booking__details">
+            <svg class="booking__logo" viewBox="0 0 85 50" width="85" height="50" aria-hidden="true">
+              <path d="M2 48 42.5 2 83 48H2Z" />
+              <path d="m13 48 29.5-35L72 48M23 48l19.5-23L62 48M33 48l9.5-11L52 48M12 36h61M23 25h39M33 14h19M23 48 42.5 2 62 48M42.5 2v46" />
+            </svg>
+            <h2 class="booking__title" id="booking-title">Booking tickets</h2>
+            <p class="booking__subtitle">Tour to Louvre</p>
+            <div class="booking__rule" aria-hidden="true"></div>
+
+            <div class="booking__date-time">
+              <div class="booking-field">
+                <label for="booking-date">Date</label>
+                <input id="booking-date" name="date" type="date" required data-validate aria-describedby="booking-date-error">
+                <span class="booking-field__error" id="booking-date-error" aria-live="polite"></span>
+              </div>
+              <div class="booking-field">
+                <label for="booking-time">Time</label>
+                <select id="booking-time" name="time" required data-validate aria-describedby="booking-time-error">
+                  <option value="">Time</option>
+                </select>
+                <span class="booking-field__error" id="booking-time-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="booking-field">
+              <label for="booking-name">Name</label>
+              <input id="booking-name" name="name" type="text" autocomplete="name" placeholder="Name" required data-validate aria-describedby="booking-name-error">
+              <span class="booking-field__error" id="booking-name-error" aria-live="polite"></span>
+            </div>
+            <div class="booking-field">
+              <label for="booking-email">E-mail</label>
+              <input id="booking-email" name="email" type="email" autocomplete="email" placeholder="E-mail" required data-validate aria-describedby="booking-email-error">
+              <span class="booking-field__error" id="booking-email-error" aria-live="polite"></span>
+            </div>
+            <div class="booking-field">
+              <label for="booking-phone">Phone</label>
+              <input id="booking-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone" required data-validate aria-describedby="booking-phone-error">
+              <span class="booking-field__error" id="booking-phone-error" aria-live="polite"></span>
+            </div>
+            <div class="booking-field">
+              <label for="booking-type">Ticket Type</label>
+              <select id="booking-type" name="ticket-type">
+                <option value="permanent">Permanent exhibition</option>
+                <option value="temporary">Temporary exhibition</option>
+                <option value="combined">Combined Admission</option>
+              </select>
+              <span class="booking-field__error" aria-hidden="true"></span>
+            </div>
+
+            <fieldset class="booking-entry">
+              <legend>Entry Ticket</legend>
+              <div class="booking-entry__rule" aria-hidden="true"></div>
+              <div class="booking-entry__row">
+                <label for="booking-basic">Basic 18+ (<span data-booking-basic-price>20</span> €)</label>
+                <div class="booking-counter" data-booking-counter="basic">
+                  <button type="button" data-booking-step="-1" aria-label="Decrease Basic booking tickets">−</button>
+                  <input id="booking-basic" type="number" min="0" max="20" value="1" inputmode="numeric" data-booking-count="basic">
+                  <button type="button" data-booking-step="1" aria-label="Increase Basic booking tickets">+</button>
+                </div>
+              </div>
+              <div class="booking-entry__row">
+                <label for="booking-senior">Senior 65+ (<span data-booking-senior-price>10</span> €)</label>
+                <div class="booking-counter" data-booking-counter="senior">
+                  <button type="button" data-booking-step="-1" aria-label="Decrease Senior booking tickets">−</button>
+                  <input id="booking-senior" type="number" min="0" max="20" value="1" inputmode="numeric" data-booking-count="senior">
+                  <button type="button" data-booking-step="1" aria-label="Increase Senior booking tickets">+</button>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <aside class="booking-overview" aria-label="Booking overview">
+            <img class="booking-overview__image" src="/src/assets/img/overview-img.jpg" width="150" height="120" alt="Louvre courtyard at sunset">
+            <h3>Overview</h3>
+            <p class="booking-overview__tour">Tour to Louvre</p>
+            <p class="booking-overview__meta"><span aria-hidden="true">◷</span><span data-booking-date-summary>Select Date</span></p>
+            <p class="booking-overview__meta"><span aria-hidden="true">◷</span><span data-booking-time-summary>Select Time</span></p>
+            <p class="booking-overview__meta"><span aria-hidden="true">✓</span><span data-booking-type-summary>Permanent exhibition</span></p>
+
+            <div class="booking-overview__prices">
+              <p><span><b data-booking-basic-count>1</b> Basic (<span data-booking-basic-price>20</span> €)</span><span data-booking-basic-total>20 €</span></p>
+              <p><span><b data-booking-senior-count>1</b> Senior (<span data-booking-senior-price>10</span> €)</span><span data-booking-senior-total>10 €</span></p>
+              <div class="booking-overview__rule" aria-hidden="true"></div>
+              <p class="booking-overview__total"><span>Total:</span><strong data-booking-total>30 €</strong></p>
+            </div>
+
+            <div class="booking-card" role="group" aria-label="Payment card details">
+              <div class="booking-card__back" aria-hidden="true"><span></span></div>
+              <div class="booking-card__front">
+                <label for="booking-card-number">Card number</label>
+                <input id="booking-card-number" name="card-number" type="text" inputmode="numeric" autocomplete="cc-number">
+                <label for="booking-card-month">Expiration date</label>
+                <div class="booking-card__expiry">
+                  <input id="booking-card-month" name="card-month" type="number" min="1" max="12" value="12" aria-label="Expiration month">
+                  <input name="card-year" type="number" min="2026" max="2040" value="2028" aria-label="Expiration year">
+                </div>
+                <label for="booking-card-name">Cardholder name</label>
+                <input id="booking-card-name" name="card-name" type="text" autocomplete="cc-name">
+              </div>
+              <div class="booking-card__cvv">
+                <label for="booking-cvv">CVC/CVV</label>
+                <input id="booking-cvv" name="cvv" type="text" inputmode="numeric" maxlength="4" autocomplete="cc-csc">
+                <small>The last 3 or 4 digits on back of the card</small>
+              </div>
+            </div>
+
+            <p class="booking__status" role="status" aria-live="polite"></p>
+            <button class="booking__submit" type="submit">Book</button>
+          </aside>
+        </div>
+      </form>
     </dialog>
 
     <script type="module" src="/src/scripts/main.js"></script>

@@ -22,3 +22,14 @@ The normalized source fields are persisted under `museum-ticket-selection-v1`.
 - the displayed total is derived from the current store snapshot;
 - refresh restores the normalized source fields and recalculates the total;
 - every store update synchronizes all subscribed views in the same task.
+
+## Booking dialog states
+
+- `closed`: dialog is absent from the top layer and page scrolling is enabled;
+- `opening`: dialog entered the top layer and starts its left-to-right transition;
+- `open`: fields, counters, backdrop close, Escape, and focus trap are active;
+- `validating`: one synchronous validation pass is running on submit;
+- `closing`: reverse transition is running; a second close request is ignored.
+
+Closing always returns focus to the element that opened the dialog. The dialog subscribes to the
+same store as Tickets, so a type or counter update is reflected in both views immediately.

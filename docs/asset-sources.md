@@ -14,3 +14,13 @@ This file was accepted only after a direct visual comparison with the Tickets re
 official 1920 px reference screenshot. At its native geometry the raster comparison measured
 RMSE `0.0133`; the remaining difference is consistent with screenshot JPEG recompression.
 It is kept unmodified in the project.
+
+## Booking overview artwork
+
+- Project path: `src/assets/img/overview-img.jpg`
+- Source URL: `https://louvre-museum-landing-page.vercel.app/img/overview-img.jpg`
+- Intrinsic size: 150 × 120 px
+- SHA-256: `63ceeae9d5561766556692055b47578fdadd97dcd842282129d192dce66b74c6`
+
+The historical booking artwork is not present in the current official asset branch. This raster
+matches the Booking layout referenced by the task and is kept at its original dimensions.

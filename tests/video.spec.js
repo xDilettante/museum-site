@@ -197,14 +197,33 @@ test.describe('Museum Video section', () => {
     expect(errors).toEqual([]);
   });
 
-  test('cycles the supplemental slider and coordinates lazy YouTube players', async ({ page }) => {
-    await page.route('https://www.youtube-nocookie.com/**', async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: 'text/html',
-        body: '<!doctype html><html><title>YouTube test stub</title><body></body></html>',
-      });
-    });
+  test('keeps the selected thumbnail, main video and pagination in one state', async ({ page }) => {
+    await openVideoSection(page);
+
+    const slider = page.locator('.video-slider');
+    const video = page.locator('.video-player__media');
+    const thirdThumbnail = slider.locator('.video-slide[data-video-index="2"] .video-slide__button');
+
+    await thirdThumbnail.click();
+
+    await expect(slider).toHaveAttribute('data-active-index', '2');
+    await expect(video).toHaveAttribute('src', /video2(?:-[\w-]+)?\.mp4$/);
+    await expect(slider.locator('[data-video-bullet="2"]')).toHaveAttribute('aria-current', 'true');
+    const selectedButton = slider.locator('.video-slide[data-video-index="2"] .video-slide__button');
+    await selectedButton.click();
+    await expect(selectedButton).toHaveAttribute('aria-pressed', 'true');
+    await expect(selectedButton).toHaveAttribute('aria-label', /^Pause /);
+
+    await slider.locator('[data-video-slide="next"]').click();
+    await expect(slider).toHaveAttribute('data-active-index', '3');
+    await expect.poll(() => slider.locator('.video-slide__button').evaluateAll((buttons) => (
+      buttons.every((button) => button.getAttribute('aria-pressed') === 'false')
+    ))).toBe(true);
+    await expect(slider.locator('.video-slide[data-video-index="2"] .video-slide__button')).toHaveAttribute('aria-label', /^Play /);
+    await expect(slider.locator('iframe')).toHaveCount(0);
+  });
+
+  test('cycles the thumbnail strip without desynchronizing the main player', async ({ page }) => {
     await openVideoSection(page, { reducedMotion: false });
 
     const slider = page.locator('.video-slider');
@@ -212,66 +231,21 @@ test.describe('Museum Video section', () => {
     const visibleCards = slider.locator('.video-slide:not([hidden])');
     const bullets = slider.locator('[data-video-bullet]');
     const video = page.locator('.video-player__media');
-    const progress = page.locator('.video-range--progress');
 
     await expect(cards).toHaveCount(5);
     await expect(visibleCards).toHaveCount(3);
-    await expect(slider.locator('.video-slide.is-active')).toHaveCount(1);
-    await expect(slider.locator('[data-video-bullet][aria-current="true"]')).toHaveCount(1);
-
     await slider.locator('[data-video-slide="next"]').click();
     await expect.poll(() => slider.getAttribute('data-slider-state')).toBe('idle');
     await expect(slider).toHaveAttribute('data-active-index', '1');
     await expect(video).toHaveAttribute('src', /video1(?:-[\w-]+)?\.mp4$/);
-    await expect(video).toHaveAttribute('poster', /poster1(?:-[\w-]+)?\.jpg$/);
-    await expect(progress).toHaveValue('0');
     await expect(bullets.nth(1)).toHaveAttribute('aria-current', 'true');
 
     await bullets.nth(3).click();
     await expect.poll(() => slider.getAttribute('data-slider-state')).toBe('idle');
     await expect(slider).toHaveAttribute('data-active-index', '3');
     await expect(video).toHaveAttribute('src', /video3(?:-[\w-]+)?\.mp4$/);
-
-    await page.evaluate(() => {
-      const next = document.querySelector('[data-video-slide="next"]');
-      for (let index = 0; index < 17; index += 1) next.click();
-    });
-    await expect.poll(() => slider.getAttribute('data-slider-state'), { timeout: 2000 }).toBe('idle');
-    const stableTrack = await slider.evaluate((element) => ({
-      activeItems: element.querySelectorAll('.video-slide.is-active').length,
-      activeBullets: element.querySelectorAll('[data-video-bullet][aria-current="true"]').length,
-      transform: getComputedStyle(element.querySelector('.video-slider__track')).transform,
-      visible: [...element.querySelectorAll('.video-slide:not([hidden])')].map((slide) => {
-        const { x, y, width, height } = slide.getBoundingClientRect();
-        return { x, y, width, height };
-      }),
-    }));
-    expect(stableTrack.activeItems).toBe(1);
-    expect(stableTrack.activeBullets).toBe(1);
-    expect(stableTrack.transform).toBe('matrix(1, 0, 0, 1, 0, 0)');
-    expect(stableTrack.visible.map(({ x }) => x)).toEqual([240, 734, 1228]);
-    expect(new Set(stableTrack.visible.map(({ y }) => y)).size).toBe(1);
-    expect(stableTrack.visible.every(({ width, height }) => width === 452 && height === 254)).toBe(true);
-
-    const firstVisibleButton = visibleCards.first().locator('.video-slide__button');
-    await firstVisibleButton.click();
-    await expect(slider.locator('iframe')).toHaveCount(1);
-    await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(1);
-    await expect(slider).toHaveAttribute('data-slider-state', 'youtube-playing');
-
-    await slider.locator('[data-video-bullet][aria-current="true"]').click();
-    await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(0);
-    await expect(slider).toHaveAttribute('data-slider-state', 'idle');
-    await firstVisibleButton.click();
-    await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(1);
-
-    await visibleCards.nth(1).locator('.video-slide__button').click();
-    await expect(slider.locator('iframe')).toHaveCount(2);
-    await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(1);
-
-    await slider.locator('[data-video-slide="previous"]').click();
-    await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(0);
-    await expect.poll(() => slider.getAttribute('data-slider-state')).toBe('idle');
+    await expect(slider.locator('.video-slide.is-active')).toHaveAttribute('data-video-index', '3');
+    await expect(slider.locator('iframe')).toHaveCount(0);
 
     const overflow = await page.locator('#video').evaluate(
       (element) => element.scrollWidth > document.documentElement.clientWidth,

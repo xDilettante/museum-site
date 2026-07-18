@@ -1,4 +1,4 @@
-
+import { createYouTubeRegistry } from './youtube-player-registry.js';
 import poster0 from '../../assets/video/poster0.jpg?url';
 import poster1 from '../../assets/video/poster1.jpg?url';
 import poster2 from '../../assets/video/poster2.jpg?url';
@@ -43,7 +43,7 @@ const VIDEO_ITEMS = [
   },
 ];
 
-const REFERENCE_CARD_ORDER = [0, 1, 2, 3, 4];
+const REFERENCE_CARD_ORDER = [3, 1, 2, 4, 0];
 const DESKTOP_VISIBLE_COUNT = 3;
 const COMPACT_VISIBLE_COUNT = 2;
 const ANIMATION_DURATION = 400;
@@ -63,6 +63,7 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
   const previousButton = root.querySelector('[data-video-slide="previous"]');
   const nextButton = root.querySelector('[data-video-slide="next"]');
   const cardByIndex = new Map(cards.map((card) => [Number(card.dataset.videoIndex), card]));
+  const youtube = createYouTubeRegistry();
 
   cards.forEach((card) => {
     card.querySelector('.video-slide__button')?.setAttribute('aria-pressed', 'false');
@@ -107,26 +108,14 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
     });
 
     root.dataset.activeIndex = String(activeIndex);
-    root.dataset.sliderState = 'idle';
-    syncThumbnailPlayback();
+    root.dataset.sliderState = youtube.activeIndex === null ? 'idle' : 'youtube-playing';
     track.style.transition = 'none';
     track.style.transform = 'translateX(0px)';
   };
 
   const updateMainVideo = (index) => {
+    youtube.stopAll();
     player.setSource({ ...VIDEO_ITEMS[index], index });
-  };
-
-  const syncThumbnailPlayback = () => {
-    const playing = !player.video.paused && !player.video.ended;
-    cards.forEach((card) => {
-      const index = Number(card.dataset.videoIndex);
-      const button = card.querySelector('.video-slide__button');
-      if (!button) return;
-      const selected = index === activeIndex && playing;
-      button.setAttribute('aria-pressed', String(selected));
-      button.setAttribute('aria-label', `${selected ? 'Pause' : 'Play'} ${VIDEO_ITEMS[index].title}`);
-    });
   };
 
   const finishTransition = (target) => {
@@ -182,6 +171,8 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
 
   const requestTransition = (target, direction) => {
     requestedIndex = wrapIndex(target, VIDEO_ITEMS.length);
+    youtube.stopAll();
+
     if (root.dataset.sliderState === 'animating') return;
     startTransition(requestedIndex, direction);
   };
@@ -195,6 +186,8 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
     const bullet = event.target.closest('[data-video-bullet]');
     if (!bullet) return;
     const target = Number(bullet.dataset.videoBullet);
+    youtube.stopAll();
+    if (root.dataset.sliderState === 'youtube-playing') root.dataset.sliderState = 'idle';
     if (!Number.isInteger(target) || target === requestedIndex) return;
     const forwardDistance = wrapIndex(target - requestedIndex, VIDEO_ITEMS.length);
     requestTransition(target, forwardDistance <= 2 ? 1 : -1);
@@ -205,17 +198,23 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
     if (!button) return;
     const slide = button.closest('.video-slide');
     const index = Number(slide.dataset.videoIndex);
-    if (!VIDEO_ITEMS[index]) return;
+    const item = VIDEO_ITEMS[index];
+    if (!item) return;
 
-    if (index === requestedIndex) {
-      void player.togglePlay();
-      return;
-    }
-
-    const forwardDistance = wrapIndex(index - requestedIndex, VIDEO_ITEMS.length);
-    requestTransition(index, forwardDistance <= 2 ? 1 : -1);
+    if (player.video && !player.video.paused) player.video.pause();
+    const playing = youtube.toggle({
+      index,
+      slide,
+      videoId: item.youtubeId,
+      title: item.title,
+    });
+    root.dataset.sliderState = playing ? 'youtube-playing' : 'idle';
   };
 
+  const onLocalVideoPlay = () => {
+    youtube.stopAll();
+    if (root.dataset.sliderState === 'youtube-playing') root.dataset.sliderState = 'idle';
+  };
 
   const onResize = () => {
     if (root.dataset.sliderState === 'animating') {
@@ -229,10 +228,7 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
   nextButton?.addEventListener('click', () => move(1));
   root.querySelector('.video-slider__bullets')?.addEventListener('click', onBulletClick);
   track.addEventListener('click', onCardClick);
-  player.video.addEventListener('play', syncThumbnailPlayback);
-  player.video.addEventListener('pause', syncThumbnailPlayback);
-  player.video.addEventListener('ended', syncThumbnailPlayback);
-
+  document.addEventListener('museum:local-video-play', onLocalVideoPlay);
   window.addEventListener('resize', onResize);
 
   updateActiveState();
@@ -244,22 +240,24 @@ export function initVideoSlider({ player, selector = '.video-slider' } = {}) {
       const target = wrapIndex(index, VIDEO_ITEMS.length);
       requestTransition(target, 1);
     },
-
+    stopYouTube() {
+      youtube.stopAll();
+      if (root.dataset.sliderState === 'youtube-playing') root.dataset.sliderState = 'idle';
+    },
     destroy() {
       destroyed = true;
       window.clearTimeout(animationTimer);
-
-      player.video.removeEventListener('play', syncThumbnailPlayback);
-      player.video.removeEventListener('pause', syncThumbnailPlayback);
-      player.video.removeEventListener('ended', syncThumbnailPlayback);
-
+      youtube.destroy();
+      document.removeEventListener('museum:local-video-play', onLocalVideoPlay);
       window.removeEventListener('resize', onResize);
       delete root.videoSliderController;
     },
     get activeIndex() {
       return activeIndex;
     },
-
+    get youtubePlayerCount() {
+      return youtube.size;
+    },
   };
 
   root.videoSliderController = controller;

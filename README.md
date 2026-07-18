@@ -2,6 +2,11 @@
 
 Учебная реализация задания RS School Museum на HTML, CSS и vanilla JavaScript.
 
+- [Production](https://xdilettante.github.io/museum-site/)
+- [GitHub repository](https://github.com/xDilettante/museum-site)
+
+Стек: HTML5, CSS3, vanilla JavaScript, Vite, Playwright и axe-core.
+
 ## Требования
 
 - Node.js 20.19+ или 22.12+
@@ -10,7 +15,7 @@
 ## Команды
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run build
 npm run preview
@@ -25,15 +30,8 @@ Playwright включает functional, responsive и axe accessibility пров
 
 ## Production
 
-Production URL пока не назначен: у локального репозитория отсутствует `origin`. После подключения
-GitHub-репозитория адрес будет определён GitHub Pages автоматически:
-
-- project page: `https://<owner>.github.io/<repository-name>/`;
-- репозиторий `<owner>.github.io`: `https://<owner>.github.io/`;
-- собственный домен: адрес, настроенный в Settings → Pages.
-
-Точный опубликованный URL отображается в environment `github-pages` и в результате шага
-`Deploy to GitHub Pages`.
+Сайт публикуется по адресу <https://xdilettante.github.io/museum-site/>.
+Исходный код: <https://github.com/xDilettante/museum-site>.
 
 ## Автоматический деплой
 
@@ -43,10 +41,8 @@ push в `main` и вручную через Actions → `Deploy static content t
 `dist` как GitHub Pages artifact и публикует его. Каталог `dist` остаётся в `.gitignore` и в
 ветку `main` не коммитится.
 
-Перед первым деплоем в Settings → Pages выберите Source → `GitHub Actions`. Vite автоматически
-получает имя репозитория из `GITHUB_REPOSITORY`: для project page используется base
-`/<repository-name>/`, для `<owner>.github.io` — `/`. Для собственного домена создайте repository
-variable `VITE_BASE_PATH` со значением `/`.
+Vite автоматически получает имя репозитория из `GITHUB_REPOSITORY`: для этого project page
+используется base `/museum-site/`, а локальная разработка продолжает работать с `/`.
 
 ## Источники
 

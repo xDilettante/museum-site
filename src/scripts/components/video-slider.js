@@ -1,33 +1,43 @@
 import { createYouTubeRegistry } from './youtube-player-registry.js';
+import poster0 from '../../assets/video/poster0.jpg?url';
+import poster1 from '../../assets/video/poster1.jpg?url';
+import poster2 from '../../assets/video/poster2.jpg?url';
+import poster3 from '../../assets/video/poster3.jpg?url';
+import poster4 from '../../assets/video/poster4.jpg?url';
+import video0 from '../../assets/video/video0.mp4?url';
+import video1 from '../../assets/video/video1.mp4?url';
+import video2 from '../../assets/video/video2.mp4?url';
+import video3 from '../../assets/video/video3.mp4?url';
+import video4 from '../../assets/video/video4.mp4?url';
 
 const VIDEO_ITEMS = [
   {
-    source: '/src/assets/video/video0.mp4',
-    poster: '/src/assets/video/poster0.jpg',
+    source: video0,
+    poster: poster0,
     youtubeId: 'zp1BXPX8jcU',
     title: 'Welcome to the Louvre',
   },
   {
-    source: '/src/assets/video/video1.mp4',
-    poster: '/src/assets/video/poster1.jpg',
+    source: video1,
+    poster: poster1,
     youtubeId: 'Vi5D6FKhRmo',
     title: 'Au Louvre ! La Vénus de Milo',
   },
   {
-    source: '/src/assets/video/video2.mp4',
-    poster: '/src/assets/video/poster2.jpg',
+    source: video2,
+    poster: poster2,
     youtubeId: 'NOhDysLnTvY',
     title: 'Promenade dans les collections mésopotamiennes',
   },
   {
-    source: '/src/assets/video/video3.mp4',
-    poster: '/src/assets/video/poster3.jpg',
+    source: video3,
+    poster: poster3,
     youtubeId: 'aWmJ5DgyWPI',
     title: "Exposition - Le Corps et l'Âme. De Donatello à Michel-Ange",
   },
   {
-    source: '/src/assets/video/video4.mp4',
-    poster: '/src/assets/video/poster4.jpg',
+    source: video4,
+    poster: poster4,
     youtubeId: '2OR0OCr6uRE',
     title: "The Louvre's masterpieces",
   },

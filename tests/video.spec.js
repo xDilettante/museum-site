@@ -34,8 +34,8 @@ test.describe('Museum Video section', () => {
     const cards = section.locator('.video-slide');
 
     await expect(section).toBeVisible();
-    await expect(video).toHaveAttribute('src', /video0\.mp4$/);
-    await expect(video).toHaveAttribute('poster', /poster0\.jpg$/);
+    await expect(video).toHaveAttribute('src', /video0(?:-[\w-]+)?\.mp4$/);
+    await expect(video).toHaveAttribute('poster', /poster0(?:-[\w-]+)?\.jpg$/);
     await expect(cards).toHaveCount(5);
     await expect(cards.locator('img')).toHaveCount(5);
 
@@ -222,15 +222,15 @@ test.describe('Museum Video section', () => {
     await slider.locator('[data-video-slide="next"]').click();
     await expect.poll(() => slider.getAttribute('data-slider-state')).toBe('idle');
     await expect(slider).toHaveAttribute('data-active-index', '1');
-    await expect(video).toHaveAttribute('src', /video1\.mp4$/);
-    await expect(video).toHaveAttribute('poster', /poster1\.jpg$/);
+    await expect(video).toHaveAttribute('src', /video1(?:-[\w-]+)?\.mp4$/);
+    await expect(video).toHaveAttribute('poster', /poster1(?:-[\w-]+)?\.jpg$/);
     await expect(progress).toHaveValue('0');
     await expect(bullets.nth(1)).toHaveAttribute('aria-current', 'true');
 
     await bullets.nth(3).click();
     await expect.poll(() => slider.getAttribute('data-slider-state')).toBe('idle');
     await expect(slider).toHaveAttribute('data-active-index', '3');
-    await expect(video).toHaveAttribute('src', /video3\.mp4$/);
+    await expect(video).toHaveAttribute('src', /video3(?:-[\w-]+)?\.mp4$/);
 
     await page.evaluate(() => {
       const next = document.querySelector('[data-video-slide="next"]');

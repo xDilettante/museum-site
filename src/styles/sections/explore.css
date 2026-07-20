@@ -143,7 +143,17 @@
   }
 }
 
+@media (min-width: 769px) and (max-width: 1024px) {
+  .explore {
+    padding-bottom: var(--explore-tablet-bottom-space);
+  }
+}
+
 @media (max-width: 768px) {
+  .explore {
+    padding-bottom: var(--explore-small-tablet-bottom-space);
+  }
+
   .explore__layout {
     gap: 0;
   }
@@ -154,5 +164,11 @@
 
   .explore-comparison {
     margin-top: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .explore {
+    padding-bottom: var(--section-space);
   }
 }

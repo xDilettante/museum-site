@@ -197,6 +197,42 @@ test.describe('Museum Video section', () => {
     expect(errors).toEqual([]);
   });
 
+  test('matches the adaptive player controls at 768px and 420px', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    for (const [width, expectedPlaySize] of [[768, 80], [420, 50]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+
+      const geometry = await page.locator('.video-player').evaluate((player) => {
+        const box = (selector) => {
+          const bounds = player.querySelector(selector).getBoundingClientRect();
+          return { x: Math.round(bounds.x), width: Math.round(bounds.width) };
+        };
+        const central = player.querySelector('.video-player__central-play').getBoundingClientRect();
+        const title = document.querySelector('.video-slide__title');
+
+        return {
+          centralPlay: Math.round(central.width),
+          play: box('.video-control--play'),
+          mute: box('.video-control--mute'),
+          progress: box('.video-range--progress'),
+          fullscreen: box('.video-control--fullscreen'),
+          volumeDisplay: getComputedStyle(player.querySelector('.video-range--volume')).display,
+          slideTitleDisplay: getComputedStyle(title).display,
+        };
+      });
+
+      expect(geometry.centralPlay).toBe(expectedPlaySize);
+      expect(geometry.play.x).toBeLessThan(geometry.mute.x);
+      expect(geometry.mute.x).toBeLessThan(geometry.progress.x);
+      expect(geometry.progress.x + geometry.progress.width).toBeLessThan(geometry.fullscreen.x);
+      expect(geometry.volumeDisplay).toBe('none');
+      expect(geometry.slideTitleDisplay).not.toBe('none');
+    }
+  });
+
   test('cycles the supplemental slider and coordinates lazy YouTube players', async ({ page }) => {
     await page.route('https://www.youtube-nocookie.com/**', async (route) => {
       await route.fulfill({
@@ -253,11 +289,19 @@ test.describe('Museum Video section', () => {
     expect(new Set(stableTrack.visible.map(({ y }) => y)).size).toBe(1);
     expect(stableTrack.visible.every(({ width, height }) => width === 452 && height === 254)).toBe(true);
 
+    const mainVideoBeforeYouTube = await video.evaluate((element) => ({
+      source: element.getAttribute('src'),
+      poster: element.getAttribute('poster'),
+    }));
     const firstVisibleButton = visibleCards.first().locator('.video-slide__button');
     await firstVisibleButton.click();
     await expect(slider.locator('iframe')).toHaveCount(1);
     await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(1);
     await expect(slider).toHaveAttribute('data-slider-state', 'youtube-playing');
+    expect(await video.evaluate((element) => ({
+      source: element.getAttribute('src'),
+      poster: element.getAttribute('poster'),
+    }))).toEqual(mainVideoBeforeYouTube);
 
     await slider.locator('[data-video-bullet][aria-current="true"]').click();
     await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(0);
@@ -268,6 +312,10 @@ test.describe('Museum Video section', () => {
     await visibleCards.nth(1).locator('.video-slide__button').click();
     await expect(slider.locator('iframe')).toHaveCount(2);
     await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(1);
+    expect(await video.evaluate((element) => ({
+      source: element.getAttribute('src'),
+      poster: element.getAttribute('poster'),
+    }))).toEqual(mainVideoBeforeYouTube);
 
     await slider.locator('[data-video-slide="previous"]').click();
     await expect(slider.locator('.video-slide.is-youtube-playing')).toHaveCount(0);

@@ -60,12 +60,13 @@ OpenStreetMap. Это единственная runtime-зависимость и
 условия SIL Open Font License 1.1 сохранены в
 [`src/assets/fonts/LICENSES.md`](src/assets/fonts/LICENSES.md).
 
-Точные Figma-фреймы на момент разработки недоступны, поэтому визуальная сверка выполняется по официальному desktop screenshot из задания.
+Слой-инспектор исторического Figma-файла недоступен без edit-доступа. Визуальная сверка выполняется по локальным high-resolution reference screenshots для 1920, 1024, 768 и 420 px.
 
 ## Известные ограничения
 
-- Шесть изображений Visiting остаются явно помеченными временными SVG; ожидаемые официальные
-  экспорты перечислены в [`docs/missing-assets.md`](docs/missing-assets.md).
+- Для четырёх карточек Visiting используются оригинальные PNG-экспорты Figma. Mona Lisa и Night
+  Palace остаются честно помеченными SVG placeholders; детали перечислены в
+  [`docs/missing-assets.md`](docs/missing-assets.md).
 - Карта реализована на Leaflet/OpenStreetMap и функционально соответствует ТЗ, но стиль тайлов
   не является точным экспортом карты из исторического макета.
 - Официальный MP4 не содержит предоставленного caption-файла, поэтому текстовый `<track>` не добавлен.

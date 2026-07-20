@@ -23,11 +23,18 @@ export function initWelcomeSlider(root = document.querySelector('.welcome-slider
 
   const firstClone = slides[0].cloneNode(true);
   const lastClone = slides.at(-1).cloneNode(true);
-  [firstClone, lastClone].forEach((clone) => {
+  [[firstClone, slides[0]], [lastClone, slides.at(-1)]].forEach(([clone, source]) => {
     clone.dataset.clone = 'true';
     clone.removeAttribute('data-slide');
     clone.setAttribute('aria-hidden', 'true');
-    clone.querySelector('img').alt = '';
+    const cloneImage = clone.querySelector('img');
+    const sourceImage = source.querySelector('img');
+    cloneImage.src = sourceImage.currentSrc || sourceImage.src;
+    cloneImage.removeAttribute('srcset');
+    cloneImage.removeAttribute('sizes');
+    cloneImage.removeAttribute('fetchpriority');
+    cloneImage.loading = 'lazy';
+    cloneImage.alt = '';
   });
   track.prepend(lastClone);
   track.append(firstClone);

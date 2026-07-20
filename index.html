@@ -82,40 +82,55 @@
                 <figure class="welcome-slider__slide" data-slide="1">
                   <img
                     src="./src/assets/img/welcome-slider/1.jpg"
+                    srcset="./src/assets/img/welcome-slider/1-420.webp 420w, ./src/assets/img/welcome-slider/1-768.avif 768w, ./src/assets/img/welcome-slider/1.jpg 1000w"
+                    sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1460px) 69.45vw, 1000px"
                     width="1000"
                     height="750"
+                    fetchpriority="high"
                     alt="Mona Lisa by Leonardo da Vinci"
                   >
                 </figure>
                 <figure class="welcome-slider__slide" data-slide="2">
                   <img
                     src="./src/assets/img/welcome-slider/2.jpg"
+                    srcset="./src/assets/img/welcome-slider/2-420.webp 420w, ./src/assets/img/welcome-slider/2-768.avif 768w, ./src/assets/img/welcome-slider/2.jpg 1000w"
+                    sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1460px) 69.45vw, 1000px"
                     width="1000"
                     height="750"
+                    loading="lazy"
                     alt="Liberty Leading the People by Eugène Delacroix"
                   >
                 </figure>
                 <figure class="welcome-slider__slide" data-slide="3">
                   <img
                     src="./src/assets/img/welcome-slider/3.jpg"
+                    srcset="./src/assets/img/welcome-slider/3-420.webp 420w, ./src/assets/img/welcome-slider/3-768.avif 768w, ./src/assets/img/welcome-slider/3.jpg 1000w"
+                    sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1460px) 69.45vw, 1000px"
                     width="1000"
                     height="750"
+                    loading="lazy"
                     alt="Portrait known as La Belle Ferronnière"
                   >
                 </figure>
                 <figure class="welcome-slider__slide" data-slide="4">
                   <img
                     src="./src/assets/img/welcome-slider/4.jpg"
+                    srcset="./src/assets/img/welcome-slider/4-420.webp 420w, ./src/assets/img/welcome-slider/4-768.avif 768w, ./src/assets/img/welcome-slider/4.jpg 1000w"
+                    sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1460px) 69.45vw, 1000px"
                     width="1000"
                     height="750"
+                    loading="lazy"
                     alt="The Raft of the Medusa by Théodore Géricault"
                   >
                 </figure>
                 <figure class="welcome-slider__slide" data-slide="5">
                   <img
                     src="./src/assets/img/welcome-slider/5.jpg"
+                    srcset="./src/assets/img/welcome-slider/5-420.webp 420w, ./src/assets/img/welcome-slider/5-768.avif 768w, ./src/assets/img/welcome-slider/5.jpg 1000w"
+                    sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1460px) 69.45vw, 1000px"
                     width="1000"
                     height="750"
+                    loading="lazy"
                     alt="The Astronomer by Johannes Vermeer"
                   >
                 </figure>
@@ -164,10 +179,11 @@
                 rel="noreferrer"
               >
                 <img
-                  src="./src/assets/visiting/placeholders/royal-palace.svg"
+                  src="./src/assets/visiting/royal-palace.png"
                   width="440"
                   height="285"
-                  alt="Royal Palace virtual tour preview; official reference image pending"
+                  loading="lazy"
+                  alt="Royal Palace virtual tour preview"
                 >
                 <h3>Royal Palace</h3>
                 <p class="visiting-card__tour">360° Virtual Tour</p>
@@ -183,10 +199,11 @@
                 rel="noreferrer"
               >
                 <img
-                  src="./src/assets/visiting/placeholders/denon-wing.svg"
+                  src="./src/assets/visiting/denon-wing.png"
                   width="440"
                   height="285"
-                  alt="Denon Wing virtual tour preview; official reference image pending"
+                  loading="lazy"
+                  alt="Denon Wing virtual tour preview"
                 >
                 <h3>Denon Wing</h3>
                 <p class="visiting-card__tour">360° Virtual Tour</p>
@@ -202,10 +219,11 @@
                 rel="noreferrer"
               >
                 <img
-                  src="./src/assets/visiting/placeholders/colonnade-perrault.svg"
+                  src="./src/assets/visiting/colonnade-perrault.png"
                   width="440"
                   height="285"
-                  alt="Colonnade Perrault virtual tour preview; official reference image pending"
+                  loading="lazy"
+                  alt="Colonnade Perrault virtual tour preview"
                 >
                 <h3>Colonnade Perrault</h3>
                 <p class="visiting-card__tour">360° Virtual Tour</p>
@@ -221,10 +239,11 @@
                 rel="noreferrer"
               >
                 <img
-                  src="./src/assets/visiting/placeholders/greek-hall.svg"
+                  src="./src/assets/visiting/greek-hall.png"
                   width="440"
                   height="285"
-                  alt="Greek Hall virtual tour preview; official reference image pending"
+                  loading="lazy"
+                  alt="Greek Hall virtual tour preview"
                 >
                 <h3>Greek Hall</h3>
                 <p class="visiting-card__tour">360° Virtual Tour</p>
@@ -243,6 +262,7 @@
                   src="./src/assets/visiting/placeholders/mona-lisa.svg"
                   width="440"
                   height="285"
+                  loading="lazy"
                   alt="Mona Lisa virtual tour preview; official reference image pending"
                 >
                 <h3>Mona Lisa</h3>
@@ -262,6 +282,7 @@
                   src="./src/assets/visiting/placeholders/night-palace.svg"
                   width="440"
                   height="285"
+                  loading="lazy"
                   alt="Night Palace virtual tour preview; official reference image pending"
                 >
                 <h3>Night Palace</h3>
@@ -301,6 +322,7 @@
               src="./src/assets/img/explore-slider/after.jpg"
               width="720"
               height="700"
+              loading="lazy"
               alt="Las Meninas after restoration"
             >
             <div class="explore-comparison__before" aria-hidden="true">
@@ -309,6 +331,7 @@
                 src="./src/assets/img/explore-slider/before.jpg"
                 width="720"
                 height="700"
+                loading="lazy"
                 alt=""
               >
             </div>
@@ -442,6 +465,7 @@
                       src="./src/assets/video/poster3.jpg"
                       width="1280"
                       height="720"
+                      loading="lazy"
                       alt="Sculptures from the exhibition Le Corps et l'Âme"
                     >
                     <span class="video-slide__title">Exposition - Le Corps et l'Âme. De Donatello à Michel-Ange</span>
@@ -460,6 +484,7 @@
                       src="./src/assets/video/poster1.jpg"
                       width="1280"
                       height="720"
+                      loading="lazy"
                       alt="The Venus de Milo sculpture"
                     >
                     <span class="video-slide__title">Au Louvre ! La Vénus de Milo</span>
@@ -478,6 +503,7 @@
                       src="./src/assets/video/poster2.jpg"
                       width="1280"
                       height="720"
+                      loading="lazy"
                       alt="Lamassu sculptures in the Mesopotamian collection"
                     >
                     <span class="video-slide__title">Promenade dans les collections mésopotamiennes</span>
@@ -496,6 +522,7 @@
                       src="./src/assets/video/poster4.jpg"
                       width="1280"
                       height="720"
+                      loading="lazy"
                       alt="A Louvre guide in a museum gallery"
                     >
                     <span class="video-slide__title">The Louvre's masterpieces</span>
@@ -514,6 +541,7 @@
                       src="./src/assets/video/poster0.jpg"
                       width="1280"
                       height="720"
+                      loading="lazy"
                       alt="The Louvre palace and glass pyramid"
                     >
                     <span class="video-slide__title">Welcome to the Louvre</span>
@@ -626,6 +654,7 @@
               src="./src/assets/img/tickets-img.jpg"
               width="720"
               height="550"
+              loading="lazy"
               alt="Mars approaching Rhea Silvia in a wooded landscape"
             >
 
@@ -814,7 +843,7 @@
           </div>
 
           <aside class="booking-overview" aria-label="Booking overview">
-            <img class="booking-overview__image" src="./src/assets/img/overview-img.jpg" width="150" height="120" alt="Louvre courtyard at sunset">
+            <img class="booking-overview__image" src="./src/assets/img/overview-img.jpg" width="150" height="120" loading="lazy" alt="Louvre courtyard at sunset">
             <h3>Overview</h3>
             <p class="booking-overview__tour">Tour to Louvre</p>
             <p class="booking-overview__meta"><span aria-hidden="true">◷</span><span data-booking-date-summary>Select Date</span></p>

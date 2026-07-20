@@ -289,11 +289,13 @@
 
 @media (max-width: 520px) {
   .welcome__content {
+    padding-top: var(--welcome-mobile-content-offset);
     padding-bottom: 50px;
   }
 
   .welcome__title {
     font-size: 28px;
+    line-height: var(--welcome-mobile-title-line-height);
     letter-spacing: 5px;
   }
 
@@ -312,18 +314,43 @@
   }
 
   .welcome-slider__bullets {
-    gap: 10px;
-    margin-left: 25px;
+    gap: 0;
+    margin-left: 18px;
   }
 
   .welcome-slider__bullets button {
-    width: 7px;
-    height: 7px;
+    position: relative;
+    width: var(--welcome-mobile-bullet-target-size);
+    height: var(--welcome-mobile-bullet-target-size);
+    background: transparent;
+  }
+
+  .welcome-slider__bullets button::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--welcome-mobile-bullet-visual-size);
+    height: var(--welcome-mobile-bullet-visual-size);
+    background: var(--color-white);
+    content: '';
+    transform: translate(-50%, -50%);
+  }
+
+  .welcome-slider__bullets button.is-active,
+  .welcome-slider__bullets button:hover,
+  .welcome-slider__bullets button:focus-visible {
+    background: transparent;
+  }
+
+  .welcome-slider__bullets button.is-active::after,
+  .welcome-slider__bullets button:hover::after,
+  .welcome-slider__bullets button:focus-visible::after {
+    background: var(--color-gold);
   }
 
   .welcome-slider__arrows {
     gap: 5px;
-    margin-left: 20px;
+    margin-left: 12px;
   }
 
   .welcome-slider__arrows button {

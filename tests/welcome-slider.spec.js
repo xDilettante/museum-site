@@ -17,7 +17,13 @@ test.describe('Welcome carousel', () => {
 
     await expect(originals).toHaveCount(5);
     await expect(slider.locator('[data-clone]')).toHaveCount(2);
+    expect(await slider.locator('[data-clone] img').evaluateAll((images) => images.every(
+      (image) => !image.hasAttribute('srcset') && image.currentSrc === image.src,
+    ))).toBe(true);
     await expect(originals.locator('img')).toHaveCount(5);
+    await expect(originals.first().locator('img')).toHaveAttribute('fetchpriority', 'high');
+    await expect(originals.first().locator('img')).toHaveAttribute('srcset', /1-420\.webp 420w/);
+    await expect(originals.nth(1).locator('img')).toHaveAttribute('loading', 'lazy');
     expect(await originals.locator('img').evaluateAll((images) => images.every(
       (image) => image.getAttribute('width') === '1000'
         && image.getAttribute('height') === '750'

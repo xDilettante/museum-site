@@ -207,9 +207,15 @@
   }
 }
 
+@media (min-width: 769px) and (max-width: 1024px) {
+  .tickets {
+    padding-bottom: var(--tickets-tablet-bottom-space);
+  }
+}
+
 @media (max-width: 768px) and (min-width: 721px) {
   .tickets {
-    min-height: 636px;
+    min-height: var(--tickets-small-tablet-min-height);
   }
 
   .tickets__layout {
@@ -269,10 +275,41 @@
 
 @media (max-width: 520px) {
   .tickets__image {
-    display: none;
+    display: block;
+    height: var(--tickets-mobile-image-height);
+    aspect-ratio: auto;
+    object-fit: cover;
   }
 
   .tickets__layout {
-    gap: 0;
+    gap: 40px;
+  }
+
+  .tickets__form {
+    justify-content: center;
+  }
+
+  .tickets legend,
+  .tickets__total {
+    font-size: var(--tickets-mobile-text-size);
+    line-height: var(--tickets-mobile-line-height);
+  }
+
+  .tickets__amount,
+  .tickets__amount legend {
+    text-align: center;
+  }
+
+  .tickets__amount > label {
+    text-align: left;
+  }
+
+  .tickets__total {
+    margin-top: 40px;
+  }
+
+  .tickets__buy {
+    margin-top: var(--tickets-mobile-button-offset);
+    font-size: var(--tickets-mobile-text-size);
   }
 }

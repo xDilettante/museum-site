@@ -87,4 +87,33 @@ test.describe('Museum Gallery section', () => {
     expect(await firstItem.evaluate((element) => getComputedStyle(element).transitionDuration))
       .not.toBe('0s');
   });
+
+  test('replays the reveal after a reload when the page is already at the gallery', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/');
+
+    const firstItem = page.locator('.gallery__item').first();
+    await firstItem.scrollIntoViewIfNeeded();
+    await expect(firstItem).toHaveClass(/is-visible/);
+
+    await page.reload();
+    await expect(page.locator('.gallery__item').first()).toHaveClass(/is-visible/);
+  });
+
+  test('shows images immediately without transitions under reduced motion', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+
+    const items = page.locator('.gallery__item');
+    await expect(items.first()).toHaveClass(/is-visible/);
+    await expect(page.locator('.gallery__item.is-visible')).toHaveCount(15);
+    const reducedDuration = await items.first().evaluate(
+      (element) => parseFloat(getComputedStyle(element).transitionDuration),
+    );
+    expect(reducedDuration).toBeLessThan(0.05);
+    await expect.poll(() => items.first().evaluate((element) => getComputedStyle(element).opacity))
+      .toBe('1');
+  });
 });

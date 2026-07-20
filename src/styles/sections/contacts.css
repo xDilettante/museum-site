@@ -127,7 +127,7 @@
 @media (max-width: 1024px) {
   .contacts {
     height: auto;
-    min-height: 728px;
+    min-height: var(--contacts-tablet-min-height);
   }
 
   .contacts__layout {
@@ -155,6 +155,7 @@
   .contacts {
     height: auto;
     min-height: auto;
+    padding-bottom: var(--contacts-small-tablet-bottom-space);
   }
 
   .contacts__layout {
@@ -180,16 +181,29 @@
 }
 
 @media (max-width: 420px) {
+  .contacts {
+    padding-bottom: var(--section-space);
+  }
+
   .contacts__layout {
-    gap: 25px;
+    gap: var(--contacts-mobile-layout-gap);
   }
 
   .contacts__details h3 {
-    font-size: 18px;
+    font-size: var(--contacts-mobile-heading-size);
+    line-height: var(--contacts-mobile-heading-line-height);
   }
 
   .contacts__details ul {
-    margin-top: 25px;
+    margin-top: var(--contacts-mobile-list-offset);
     font-size: 16px;
+  }
+
+  .contacts__details li + li {
+    margin-top: var(--contacts-mobile-row-gap);
+  }
+
+  .contacts-map {
+    aspect-ratio: var(--contacts-mobile-map-ratio);
   }
 }

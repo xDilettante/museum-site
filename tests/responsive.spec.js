@@ -1,7 +1,62 @@
 import { expect, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 
-const VIEWPORTS = [1600, 1440, 1280, 1024, 900, 768, 600, 500, 420, 390, 360, 320];
+const VIEWPORTS = [
+  1600, 1440, 1280, 1025, 1024, 900, 769, 768, 767, 721, 720, 719,
+  600, 521, 520, 519, 500, 421, 420, 419, 390, 360, 320,
+];
+
+const OFFICIAL_LAYOUTS = {
+  1024: {
+    title: 50,
+    sections: {
+      header: 130,
+      welcome: 585,
+      visiting: 1433,
+      explore: 1149,
+      video: 1001,
+      gallery: 1460,
+      tickets: 718,
+      parallax: 400,
+      contacts: 734,
+      footer: 368,
+    },
+  },
+  768: {
+    title: 40,
+    sections: {
+      header: 110,
+      welcome: 861,
+      visiting: 1226,
+      explore: 908,
+      video: 837,
+      gallery: 1220,
+      tickets: 633,
+      parallax: 300,
+      contacts: 925,
+      footer: 411,
+    },
+  },
+  420: {
+    title: 28,
+    sections: {
+      header: 90,
+      welcome: 544,
+      visiting: 2153,
+      explore: 551,
+      video: 551,
+      gallery: 757,
+      tickets: 759,
+      parallax: 300,
+      contacts: 636,
+      footer: 400,
+    },
+  },
+};
+
+function expectWithinOfficialTolerance(actual, expected, label) {
+  expect(Math.abs(actual - expected), label).toBeLessThanOrEqual(10);
+}
 
 test.describe('Museum responsive constraints', () => {
   test('keeps every required viewport free of horizontal overflow', async ({ page }) => {
@@ -44,6 +99,7 @@ test.describe('Museum responsive constraints', () => {
       { width: 1024, gallery: 3, visiting: 2 },
       { width: 768, gallery: 2, visiting: 2 },
       { width: 420, gallery: 2, visiting: 1 },
+      { width: 320, gallery: 2, visiting: 1 },
     ];
 
     for (const item of cases) {
@@ -55,6 +111,97 @@ test.describe('Museum responsive constraints', () => {
           .gridTemplateColumns.split(' ').length,
       }));
       expect(columns).toEqual({ gallery: item.gallery, visiting: item.visiting });
+    }
+  });
+
+  test('keeps critical content inside the 320px minimum layout', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.goto('/');
+
+    const geometry = await page.evaluate(() => {
+      const box = (selector) => {
+        const bounds = document.querySelector(selector).getBoundingClientRect();
+        return { x: Math.round(bounds.x), width: Math.round(bounds.width) };
+      };
+
+      return {
+        viewport: document.documentElement.clientWidth,
+        page: document.documentElement.scrollWidth,
+        ticketsImage: box('.tickets__image'),
+        contactsMap: box('.contacts-map'),
+      };
+    });
+
+    expect(geometry).toEqual({
+      viewport: 320,
+      page: 320,
+      ticketsImage: { x: 20, width: 280 },
+      contactsMap: { x: 20, width: 280 },
+    });
+  });
+
+  test('matches official section rhythm and critical mobile geometry', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+
+    for (const [viewport, reference] of Object.entries(OFFICIAL_LAYOUTS)) {
+      await page.setViewportSize({ width: Number(viewport), height: 900 });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      const metrics = await page.evaluate(() => {
+        const targets = {
+          header: document.querySelector('.header'),
+          welcome: document.querySelector('#welcome'),
+          visiting: document.querySelector('#visiting'),
+          explore: document.querySelector('#explore'),
+          video: document.querySelector('#video'),
+          gallery: document.querySelector('#gallery'),
+          tickets: document.querySelector('#tickets'),
+          parallax: document.querySelector('.parallax'),
+          contacts: document.querySelector('#contacts'),
+          footer: document.querySelector('.footer'),
+        };
+        const box = (selector) => {
+          const bounds = document.querySelector(selector).getBoundingClientRect();
+          return {
+            x: Math.round(bounds.x),
+            width: Math.round(bounds.width),
+            height: Math.round(bounds.height),
+          };
+        };
+
+        return {
+          title: parseFloat(getComputedStyle(document.querySelector('.section-title')).fontSize),
+          sections: Object.fromEntries(Object.entries(targets).map(([name, element]) => (
+            [name, Math.round(element.getBoundingClientRect().height)]
+          ))),
+          ticketsImage: box('.tickets__image'),
+          ticketsAmount: box('.tickets__amount'),
+          contactsMap: box('.contacts-map'),
+          visitingRuleWidth: parseFloat(getComputedStyle(
+            document.querySelector('.visiting-card h3'),
+            '::after',
+          ).width),
+          footerColumns: getComputedStyle(document.querySelector('.footer__nav-list'))
+            .gridTemplateColumns.split(' ').length,
+        };
+      });
+
+      expect(metrics.title, `${viewport}px title size`).toBe(reference.title);
+      expect(metrics.visitingRuleWidth, `${viewport}px Visiting card rule`).toBe(150);
+      for (const [section, expectedHeight] of Object.entries(reference.sections)) {
+        expectWithinOfficialTolerance(
+          metrics.sections[section],
+          expectedHeight,
+          `${viewport}px ${section} height`,
+        );
+      }
+
+      if (viewport === '420') {
+        expect(metrics.ticketsImage).toEqual({ x: 20, width: 380, height: 160 });
+        expect(metrics.ticketsAmount).toEqual({ x: 123, width: 175, height: 379 });
+        expect(metrics.contactsMap).toEqual({ x: 20, width: 380, height: 248 });
+        expect(metrics.footerColumns).toBe(3);
+      }
     }
   });
 
@@ -101,10 +248,10 @@ test.describe('Museum responsive constraints', () => {
     }
   });
 
-  test('captures the official adaptive control widths', async ({ page }) => {
+  test('captures the official adaptive and minimum control widths', async ({ page }) => {
     await mkdir('test-results/artifacts', { recursive: true });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const width of [1024, 768, 420]) {
+    for (const width of [1024, 768, 420, 320]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto('/');
       await page.evaluate(() => document.fonts.ready);
